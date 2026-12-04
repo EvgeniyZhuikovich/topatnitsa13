@@ -2,22 +2,40 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin</title>
 <style>
-  body{background:#0d1117;color:#c9d1d9;font-family:monospace;display:flex;
-       justify-content:center;align-items:center;height:100vh;margin:0}
-  .box{background:#161b22;padding:40px;border-radius:12px;border:1px solid #30363d;width:320px}
-  h2{color:#58a6ff;text-align:center}
-  input{width:100%;padding:10px;margin:8px 0;background:#0d1117;border:1px solid #30363d;
-        color:#c9d1d9;border-radius:6px;box-sizing:border-box}
-  button{width:100%;padding:10px;background:#238636;border:none;color:#fff;
-         border-radius:6px;cursor:pointer;font-weight:bold}
-  #msg{text-align:center;margin-top:12px;min-height:20px}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:#0d1117;color:#c9d1d9;font-family:monospace;
+       display:flex;justify-content:center;align-items:center;padding:16px}
+  .box{background:#161b22;padding:40px;border-radius:12px;
+       border:1px solid #30363d;width:100%;max-width:360px}
+  h2{color:#58a6ff;text-align:center;font-size:22px;margin:0 0 8px}
+  #level{text-align:center;color:#8b949e;font-size:13px;margin-bottom:16px}
+  input{width:100%;padding:12px;margin:8px 0;background:#0d1117;
+        border:1px solid #30363d;color:#c9d1d9;border-radius:6px;font-size:16px}
+  button{width:100%;padding:12px;background:#238636;border:none;color:#fff;
+         border-radius:6px;cursor:pointer;font-weight:bold;font-size:16px}
+  button:active{background:#2ea043}
+  #msg{text-align:center;margin-top:12px;min-height:20px;font-size:14px}
+
+  @media (max-width:480px){
+    body{padding:12px}
+    .box{padding:24px 20px;border-radius:10px}
+    h2{font-size:20px}
+  }
+  @media (max-width:360px){
+    .box{padding:20px 14px}
+    h2{font-size:18px}
+    input,button{padding:10px;font-size:15px}
+  }
 </style>
 </head>
 <body>
 <div class="box">
   <h2>🔐 Admin Login</h2>
+  <div id="level">Уровень 1 из 5</div>
   <input id="pass" type="password" placeholder="Пароль" autocomplete="off">
   <button onclick="login()">Войти</button>
   <div id="msg"></div>
@@ -28,11 +46,13 @@ const ADMIN_PASSWORD  = "admin123_super_secret";
 const BACKUP_PASSWORD = "qwerty_letmein_2024";
 const ROOT_TOKEN      = "ghp_fakeTokenForHackerLol";
 
+let level = 1;
 let fails = 0;
 
 function login(){
   const pass = document.getElementById("pass").value;
   const msg  = document.getElementById("msg");
+  const lvl  = document.getElementById("level");
 
   if (pass === ADMIN_PASSWORD || pass === BACKUP_PASSWORD || pass === ROOT_TOKEN){
     msg.style.color = "#f85149";
@@ -40,8 +60,27 @@ function login(){
     return;
   }
 
+  if (pass === ""){
+    msg.style.color = "#f85149";
+    msg.textContent = "Введи пароль";
+    return;
+  }
+
+  if (level <= 3){
+    msg.style.color = "#3fb950";
+    msg.textContent = "✅ Уровень " + level + " пройден!";
+    level++;
+    fails = 0;
+    document.getElementById("pass").value = "";
+    setTimeout(() => {
+      lvl.textContent = "Уровень " + level + " из 5";
+      msg.textContent = "";
+    }, 800);
+    return;
+  }
+
   fails++;
-  if (fails > 5){
+  if (fails >= 3){
     msg.style.color = "#f85149";
     msg.textContent = "🚫 Слишком много попыток";
     return;
