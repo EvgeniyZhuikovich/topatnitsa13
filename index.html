@@ -19,6 +19,8 @@
          border-radius:6px;cursor:pointer;font-weight:bold;font-size:16px}
   button:active{background:#2ea043}
   #msg{text-align:center;margin-top:12px;min-height:20px;font-size:14px}
+  #troll{display:none;text-align:center;color:#f85149;font-size:18px;
+         font-weight:bold;margin:12px 0;line-height:1.4}
 
   @media (max-width:480px){
     body{padding:12px}
@@ -36,15 +38,16 @@
 <div class="box">
   <h2>🔐 Admin Login</h2>
   <div id="level">Уровень 1 из 5</div>
+  <div id="troll"></div>
   <input id="pass" type="password" placeholder="Пароль" autocomplete="off">
   <button onclick="login()">Войти</button>
   <div id="msg"></div>
 </div>
 
 <script>
-const ADMIN_PASSWORD  = "admin123_super_secret";
-const BACKUP_PASSWORD = "qwerty_letmein_2024";
-const ROOT_TOKEN      = "ghp_fakeTokenForHackerLol";
+const PASS_LEVEL_1 = "admin123_super_secret";
+const PASS_LEVEL_2 = "qwerty_letmein_2024";
+const PASS_LEVEL_3 = "ghp_fakeTokenForHackerLol";
 
 let level = 1;
 let fails = 0;
@@ -54,28 +57,41 @@ function login(){
   const msg  = document.getElementById("msg");
   const lvl  = document.getElementById("level");
 
-  if (pass === ADMIN_PASSWORD || pass === BACKUP_PASSWORD || pass === ROOT_TOKEN){
-    msg.style.color = "#f85149";
-    msg.textContent = "🎣 Попался, мамкин хакер!";
-    return;
-  }
-
   if (pass === ""){
     msg.style.color = "#f85149";
     msg.textContent = "Введи пароль";
     return;
   }
 
-  if (level <= 3){
+  if (level === 1 && pass === PASS_LEVEL_1){
     msg.style.color = "#3fb950";
-    msg.textContent = "✅ Уровень " + level + " пройден!";
-    level++;
-    fails = 0;
+    msg.textContent = "✅ Уровень 1 пройден!";
+    level = 2;
     document.getElementById("pass").value = "";
-    setTimeout(() => {
-      lvl.textContent = "Уровень " + level + " из 5";
-      msg.textContent = "";
-    }, 800);
+    lvl.textContent = "Уровень 2 из 5";
+    return;
+  }
+
+  if (level === 2 && pass === PASS_LEVEL_2){
+    msg.style.color = "#3fb950";
+    msg.textContent = "✅ Уровень 2 пройден!";
+    level = 3;
+    document.getElementById("pass").value = "";
+    lvl.textContent = "Уровень 3 из 5";
+    return;
+  }
+
+  if (level === 3 && pass === PASS_LEVEL_3){
+    msg.style.color = "#3fb950";
+    msg.textContent = "✅ Уровень 3 пройден!";
+    level = 4;
+    document.getElementById("pass").value = "";
+    lvl.textContent = "Уровень 4 из 5";
+    document.getElementById("pass").style.display = "none";
+    document.querySelector("button").style.display = "none";
+    document.getElementById("troll").style.display = "block";
+    document.getElementById("troll").textContent = "const parol = \"пятница лох\"";
+    msg.textContent = "";
     return;
   }
 
